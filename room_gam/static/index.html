@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conference Room Activity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172d46;font:15px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:32px auto;padding:0 24px}h1{font-size:28px;margin-bottom:4px}p{color:#53677c}.card{background:white;border:1px solid #dce3eb;border-radius:12px;padding:24px;margin:20px 0}form{display:flex;gap:14px;flex-wrap:wrap;align-items:end}label{font-size:13px;display:flex;flex-direction:column;gap:5px}input,select,button{font:inherit;border:1px solid #bccbd8;border-radius:6px;padding:8px 10px}input[type=number]{width:120px}input[type=text]{width:280px}button{background:#163b62;color:white;cursor:pointer}button.secondary{background:white;color:#163b62}button:disabled{opacity:.5;cursor:wait}#status{min-height:28px;margin-top:12px}#status.error{color:#a42b32}canvas{width:100%;height:auto;display:block}.row{display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}.small{font-size:13px;color:#52687e}.ramp{height:12px;width:180px;background:linear-gradient(90deg,#eef3f8,#9bbedb,#1b4c76);border-radius:4px}a{color:#245d8c}pre{overflow:auto;background:#f5f7fa;padding:12px;font-size:12px}details{margin-top:20px}
+</style></head><body><main>
+<h1>Conference Room Activity</h1>
+<p>Measured light and local time → predicted PIR activity across the room.</p>
+<section class="card"><form id="controls">
+<label>K01 (6, 3) · ADC<input id="k01" type="number" min="0" max="4095" value="3450" required></label>
+<label>K02 (0, 2) · ADC<input id="k02" type="number" min="0" max="4095" value="1800" required></label>
+<label>K04 (7, 0) · ADC<input id="k04" type="number" min="0" max="4095" value="3600" required></label>
+<label>Timestamp · ISO 8601 with offset<input id="timestamp" type="text" value="2026-11-23T13:00:00-05:00" placeholder="Blank uses current time"></label>
+<button type="submit" id="predict">Predict</button><button type="button" id="now" class="secondary">Use current time</button>
+</form><div id="status" role="status"></div></section>
+<section class="card"><div class="row"><h2>Activity map</h2><label>Display<select id="display"><option value="activity_share">Relative activity share (%)</option><option value="pir_index">PIR activity index</option><option value="sd">Model uncertainty (SD)</option><option value="light_adc">Light (ADC)</option></select></label></div>
+<canvas id="map" width="1000" height="340" aria-label="Room heatmap with x from 0 to 11, y from 0 to 3"></canvas>
+<div class="row small"><span id="range"></span><div class="ramp"></div><span id="metrics"></span></div>
+<p class="small">The index describes reconstructed motion activity. Relative shares are not occupancy probabilities or person counts. The center is a table; chairs are along its two long sides.</p>
+<details><summary>API response</summary><pre id="json"></pre></details></section>
+<p class="small">Hourly model · America/New_York · 06:00–21:00 · Doorway uses its historical hourly prior. Live readings approximate the hourly-average light used for training. <a href="/docs">API docs</a> · <a href="/metadata">Model details</a></p>
+</main><script src="app.js"></script></body></html>

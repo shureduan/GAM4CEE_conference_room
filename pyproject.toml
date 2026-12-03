@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gam4cee-room"
+version = "0.1.0"
+description = "Pretrained spatiotemporal GAM for conference-room PIR activity maps"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0,<3", "scipy>=1.13,<2", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "tzdata>=2024.1"]
+
+[project.scripts]
+gam-predict = "room_gam.cli:main"
+gam-serve = "room_gam.server:main"
+
+[tool.setuptools.packages.find]
+include = ["room_gam*"]
+
+[tool.setuptools.package-data]
+room_gam = ["artifacts/*.npz", "artifacts/*.json", "static/*.html", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

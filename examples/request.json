@@ -1,0 +1,5 @@
+{
+  "timestamp": "2026-11-23T13:00:00-05:00",
+  "grid": "cells",
+  "light": {"kind": "sensors", "unit": "adc", "K01": 3450, "K02": 1800, "K04": 3600}
+}
