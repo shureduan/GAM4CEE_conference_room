@@ -1,6 +1,6 @@
 {
-  "model_version": "2026-12-03-v4-gam-1",
-  "weights_sha256": "88114c9f283beb3fdabada1161a14eb62c490188daae01b34f0e4289a4d9ed4f",
+  "model_version": "2026-12-03-v5-gam-2",
+  "weights_sha256": "af27c42d798f2170eb6d9f662c2fc1f30e8e3f8a994d614bce98778d08fa5b2d",
   "formula": "log(1+P) = intercept + weekend + s(L) + s(hour) + s(x) + s(y) + ti(x,y) + ti(L,hour)",
   "coefficient_count": 116,
   "selected_lambda": 0.1,
@@ -160,11 +160,32 @@
   },
   "input_unit": "ADC codes, 0..4095; no lux calibration",
   "output_unit": "reconstructed PIR activity index, hourly scale; not people or occupancy probability",
-  "uncertainty_index": 0.9233889798515531,
-  "within_cell_correlation": 0.27678695805338616,
+  "uncertainty_index": 0.911504636818014,
+  "within_cell_correlation": 0.29748170226416615,
   "uncertainty_formula": "max(U * temporal_PIR_variance, leave_date_out_MSE) + fitted_mean_variance",
   "uncertainty_interpretation": "Heuristic one-model-SD envelope; no guaranteed coverage",
   "doorway_policy": "x<=3 uses historical same-clock-hour reconstructed doorway amplitude; fixed across lighting inputs",
+  "doorway_adjustment": {
+    "overall_factor": 0.6,
+    "peak_clock_factor": 1.0,
+    "other_clock_factor": 0.4,
+    "peak_windows": [
+      [
+        "12:00",
+        "14:00"
+      ],
+      [
+        "17:30",
+        "18:30"
+      ]
+    ],
+    "timezone": "America/New_York",
+    "intervals": "start inclusive, end exclusive",
+    "aggregation": "Multiply each reconstructed minute first, then average within each hour",
+    "combined_peak_factor": 0.6,
+    "combined_other_factor": 0.24
+  },
+  "doorway_adjustment_applied": "Already applied to reconstructed minutes before hourly averaging; do not multiply again at inference",
   "sensor_light_policy": "Original parabolic column interpolation, y-invariant, corridor floor 1500 ADC",
   "grid_light_policy": "Direct measured 3x11 cell-center ADC; no floor; bilinear interpolation for dense output with constant boundary extension",
   "training": {
@@ -174,16 +195,16 @@
       "2026-11-17",
       "2026-11-30"
     ],
-    "target": "v4 reconstructed chair-row PIR field",
+    "target": "v5_door_time_weighted",
     "validation": {
-      "rmse": 15.981657096039967,
-      "mae": 6.753446178039163,
-      "r2": 0.07379026952501022
+      "rmse": 15.113210319675837,
+      "mae": 6.178976646491637,
+      "r2": 0.06561351520673098
     },
     "no_light_validation": {
-      "rmse": 15.355716426980285,
-      "mae": 5.898055056627217,
-      "r2": 0.14492169086991302
+      "rmse": 14.56928987784997,
+      "mae": 5.273312006059373,
+      "r2": 0.13165988564557785
     }
   },
   "limitations": [
@@ -194,8 +215,9 @@
     "Predictions beyond the historical dates are unvalidated temporal generalization."
   ],
   "source_sha256": {
-    "gam_fit.npz": "093312902ca4173e6ef21dfa092d067f88e44f1b2041e402016529c825b3512c",
-    "scenario_fields.npz": "21d53d0ea20b87f65e76cc2540999d5e7129750f47f06dd8e97363efdff63370",
-    "results.json": "6c1cf2f9f0280a0feb6e076d34f814a64f6a977b1cd33d7eaba5b1edda78ca80"
-  }
+    "gam_fit.npz": "657bffd8bc993452ca71fe3c7d7e09057502bab273e6f6e0e1e28706a8efe9be",
+    "scenario_fields.npz": "03001334f5f4a1933dbf844b292cc595b706435124dd509140792a24701cf149",
+    "results.json": "729d735255af10cf5267ca2f01084b35bf28e7c9b6e5ccb0f2968c250c809372"
+  },
+  "reconstructed_hourly_inputs_sha256": "ebaab739879b6765e970951ea63cd295adfe4c37e04dde65155e90d318fb59e2"
 }

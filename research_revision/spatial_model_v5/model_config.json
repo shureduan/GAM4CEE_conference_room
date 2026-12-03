@@ -1,0 +1,144 @@
+{
+  "domain": {
+    "x_min": 0,
+    "x_max": 11,
+    "y_min": 0,
+    "y_max": 3,
+    "cells_x": 11,
+    "cells_y": 3,
+    "dense_step": 0.1
+  },
+  "sensors": {
+    "K01": [
+      6,
+      3
+    ],
+    "K02": [
+      0,
+      2
+    ],
+    "K04": [
+      7,
+      0
+    ]
+  },
+  "time": {
+    "start_utc": "2026-11-20T16:00:00Z",
+    "end_utc_exclusive": "2026-11-30T20:00:00Z",
+    "minimum_windows_per_hour": 54
+  },
+  "light": {
+    "column_direction": "constant along y at fixed x; gradient along x",
+    "source_assumption": "rods parallel to y; phenomenological piecewise parabolic cross-section, not calibrated radiometry",
+    "corridor_floor_all_hours": 1500,
+    "corridor_interval": [
+      0,
+      3
+    ],
+    "corridor_sensor_model_value": "max(K02 raw ADC, 1500); retain raw input separately",
+    "indoor_edge_retention": 0.85,
+    "knots_x": [
+      0,
+      3,
+      4,
+      6,
+      7,
+      11
+    ],
+    "knots_values": [
+      "max(C,1500)",
+      "1500",
+      "0.85*A",
+      "A",
+      "B",
+      "0.85*B"
+    ],
+    "interpolation": "single quadratic on 0..3 and 7..11; C1 joined quadratic halves on all intermediate intervals",
+    "bounds": [
+      0,
+      4095
+    ],
+    "units": "uncalibrated ADC-scale model value"
+  },
+  "pir": {
+    "entrance": {
+      "center": [
+        0.5,
+        2.0
+      ],
+      "sigma": [
+        0.55,
+        0.8
+      ],
+      "support_end_x": 3
+    },
+    "door_sensor": "K02",
+    "door_rule": {
+      "consecutive_positive_windows": 1,
+      "interarrival_seconds": [
+        45,
+        75
+      ],
+      "require_counter_increment": 1,
+      "activation": "each observed window with pir=1 is positive immediately; no consecutive requirement",
+      "continuity_checks": "diagnostics only; do not gate single-window classification"
+    },
+    "door_amplitude": "mean reconstructed minute activation fraction times fixed v2 display scale",
+    "door_sensor_reliable": false,
+    "main_measurement": "K01 rises per observed hour, normalized at (6,3)",
+    "units": "model motion index; synthetic activation fraction is not a measured binary PIR or occupancy probability",
+    "zero_door_interpretation": "rule not met, not verified empty; K02 PIR is suspect",
+    "version": "v5_door_time_weighted",
+    "door_template_date_local": "2026-11-13",
+    "door_template_scope": "the eight initially positive windows only; later persistent zeros are suspect",
+    "door_trend": "K01 hourly rates joined at hour centers by C1 piecewise quadratic arcs",
+    "door_fit": "nonnegative zero-intercept least-squares amplitude on the eight source minutes; clip to [0,1]",
+    "door_template_priority": "same local clock minutes override the trend on every day",
+    "door_display_scale_fixed_from_v2": 231.25385423090384,
+    "right_anchor": "retain v3 hourly PIR_7_0_model (=0.5*K01 hourly rate)",
+    "right_attenuation": "replaced by two independent Gaussian rows fitted to retained anchors",
+    "upper_chairs": {
+      "center": [
+        6.0,
+        3.0
+      ],
+      "sigma": [
+        2.0,
+        0.6
+      ]
+    },
+    "lower_chairs": {
+      "center": [
+        7.0,
+        0.0
+      ],
+      "sigma": [
+        2.0,
+        0.6
+      ]
+    },
+    "main_support": "zero for x<=3; quadratic ramp on 3<x<4; full for x>=4",
+    "legacy_6_0_note": "v3 modeled (6,0) was the source proxy; new P(6,0) is computed by the chair-row model and need not equal K01",
+    "door_adjustment": {
+      "overall_factor": 0.6,
+      "peak_clock_factor": 1.0,
+      "other_clock_factor": 0.4,
+      "peak_windows": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:30",
+          "18:30"
+        ]
+      ],
+      "timezone": "America/New_York",
+      "intervals": "start inclusive, end exclusive",
+      "aggregation": "Multiply each reconstructed minute first, then average within each hour",
+      "combined_peak_factor": 0.6,
+      "combined_other_factor": 0.24
+    }
+  },
+  "default_hour_utc": "2026-11-23T17:00:00Z"
+}

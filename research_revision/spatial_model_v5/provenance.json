@@ -1,0 +1,43 @@
+{
+  "model_version": "v5_door_time_weighted",
+  "adjustment": {
+    "overall_factor": 0.6,
+    "peak_clock_factor": 1.0,
+    "other_clock_factor": 0.4,
+    "peak_windows": [
+      [
+        "12:00",
+        "14:00"
+      ],
+      [
+        "17:30",
+        "18:30"
+      ]
+    ],
+    "timezone": "America/New_York",
+    "intervals": "start inclusive, end exclusive",
+    "aggregation": "Multiply each reconstructed minute first, then average within each hour",
+    "combined_peak_factor": 0.6,
+    "combined_other_factor": 0.24
+  },
+  "source_minutes": 41700,
+  "source_hours": 695,
+  "qualifying_hours": 293,
+  "training_common_hours": 185,
+  "afternoon_hours": 26,
+  "door_mean_before": 13.884997782730009,
+  "door_mean_after": 5.81247819986496,
+  "only_reconstructed_door_values_modified": true,
+  "raw_files_modified": false,
+  "source_sha256": {
+    "spatial_model_v3/door_minute_reconstruction.csv": "ba56cfc33363f18944d9edd00cc19a846eff973d09dce47e185b5ff5f41d1073",
+    "spatial_model_v3/pir_reconstruction_all_hours.csv": "f4d8ab2cc119e79c5499da5fe9c148e30686aa3c10a3088e814ef96f3502a6d6"
+  },
+  "validation": [
+    "minute boundaries checked",
+    "60 minutes in each hour",
+    "chair fields exactly unchanged",
+    "K01/K04 and light inputs retained",
+    "hourly doorway uses mean of weighted minutes"
+  ]
+}

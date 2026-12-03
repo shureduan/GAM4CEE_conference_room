@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "Hourly timestamps and means align with source anchors",
+    "Uncertainty index matches independent linear residual variance ratio",
+    "Duplicating spatial evaluations does not change correlation",
+    "Negative perfect correlation gives zero uncertainty index",
+    "Chronological date holdout is disjoint and exported RMSE recomputes",
+    "Doorway PIR and light are unchanged",
+    "All optimized light constraints and chair-activity constraints hold",
+    "All uncertainty envelopes are finite, nonnegative and enclose predictions",
+    "Each block improves or retains the same-model chair uniformity",
+    "Source file checksum is unchanged"
+  ],
+  "hours": 185,
+  "exported_scenario_cells": 132
+}

@@ -80,6 +80,21 @@ def test_low_k02_is_explicit(model):
     assert r['input_processing']['corridor_floor_applied']
     assert np.min(np.array(r['light_adc'])[:,:3])>=1500
 
+@pytest.mark.parametrize('hour',[6,9,12,13,14,17,18,20])
+def test_adjusted_hourly_doorway_matches_source(model,hour):
+    fixture=json.loads((ROOT/'tests/fixtures/door_reference.json').read_text())
+    result=model.predict(LIGHT,f'2026-11-23T{hour:02d}:00:00-05:00','dense')
+    expected=fixture['amplitude_at_0_2'][fixture['hours'].index(hour)]
+    np.testing.assert_allclose(result['pir_index'][20][0],expected,rtol=1e-12)
+
+def test_doorway_adjustment_and_correlation_metadata():
+    metadata=json.loads((ROOT/'room_gam/artifacts/metadata.json').read_text())
+    rule=metadata['doorway_adjustment']
+    assert rule['overall_factor']==0.6
+    assert rule['peak_windows']==[['12:00','14:00'],['17:30','18:30']]
+    assert rule['combined_peak_factor']==0.6 and rule['combined_other_factor']==0.24
+    assert np.isclose(metadata['uncertainty_index'],1-metadata['within_cell_correlation']**2)
+
 def test_cli(tmp_path):
     target=tmp_path/'response.json'
     subprocess.run([sys.executable,'-m','room_gam.cli',str(ROOT/'examples/request.json'),'--output',str(target)],cwd=ROOT,check=True)

@@ -1,0 +1,415 @@
+{
+  "hours": 185,
+  "days": 14,
+  "dates": [
+    "2026-11-17",
+    "2026-11-30"
+  ],
+  "timezone": "America/New_York (EST)",
+  "time_window": "06:00 <= local time < 21:00",
+  "correlation_grid": "33 equal-area cell-center values (11 x 3), not 33 independent sensors",
+  "correlations": [
+    {
+      "period": "06–21",
+      "hours": 185,
+      "days": 14,
+      "pearson_hourly_mean": 0.4286323685324639,
+      "hourly_mean_ci_low": 0.31460080570502597,
+      "hourly_mean_ci_high": 0.5237586279055763,
+      "spearman_hourly_mean": 0.5882168577091922,
+      "pearson_within_cell": 0.29748170226416615,
+      "within_ci_low": 0.21299054670869602,
+      "within_ci_high": 0.37019298545184776,
+      "pearson_pooled": 0.30783030642127945,
+      "uncertainty_index": 0.911504636818014
+    },
+    {
+      "period": "06–10",
+      "hours": 48,
+      "days": 12,
+      "pearson_hourly_mean": -0.006627606909412165,
+      "hourly_mean_ci_low": -0.18319575941576818,
+      "hourly_mean_ci_high": 0.19276103718251272,
+      "spearman_hourly_mean": 0.10729903771882782,
+      "pearson_within_cell": -0.010725473854642871,
+      "within_ci_low": -0.13971750122572058,
+      "within_ci_high": 0.13087296509725538,
+      "pearson_pooled": -0.0144241400943328,
+      "uncertainty_index": 0.9998849642105934
+    },
+    {
+      "period": "10–14",
+      "hours": 52,
+      "days": 13,
+      "pearson_hourly_mean": 0.4059362998220029,
+      "hourly_mean_ci_low": 0.1937732653892354,
+      "hourly_mean_ci_high": 0.5900044949041371,
+      "spearman_hourly_mean": 0.49301909667088356,
+      "pearson_within_cell": 0.2609168326930051,
+      "within_ci_low": 0.09836534789046585,
+      "within_ci_high": 0.3977103085373305,
+      "pearson_pooled": 0.27444325830369215,
+      "uncertainty_index": 0.9319224064174504
+    },
+    {
+      "period": "14–18",
+      "hours": 49,
+      "days": 13,
+      "pearson_hourly_mean": 0.39773639480234874,
+      "hourly_mean_ci_low": 0.271893650428155,
+      "hourly_mean_ci_high": 0.5435301607049863,
+      "spearman_hourly_mean": 0.5083171778688842,
+      "pearson_within_cell": 0.2795694839073781,
+      "within_ci_low": 0.18936056828496492,
+      "within_ci_high": 0.3878559853653867,
+      "pearson_pooled": 0.322230944371169,
+      "uncertainty_index": 0.9218409036677623
+    },
+    {
+      "period": "18–21",
+      "hours": 36,
+      "days": 12,
+      "pearson_hourly_mean": 0.5594282707193118,
+      "hourly_mean_ci_low": 0.35487119081158924,
+      "hourly_mean_ci_high": 0.9418924191228678,
+      "spearman_hourly_mean": 0.40040619231123764,
+      "pearson_within_cell": 0.40432109848208386,
+      "within_ci_low": 0.25678145602206315,
+      "within_ci_high": 0.6785617305195452,
+      "pearson_pooled": 0.29579943567321787,
+      "uncertainty_index": 0.836524449322241
+    },
+    {
+      "period": "Stable placement",
+      "hours": 154,
+      "days": 11,
+      "pearson_hourly_mean": 0.3784677013087041,
+      "hourly_mean_ci_low": 0.23554402111470749,
+      "hourly_mean_ci_high": 0.4883725057712319,
+      "spearman_hourly_mean": 0.5372485624957148,
+      "pearson_within_cell": 0.2580728199160422,
+      "within_ci_low": 0.15471443991493633,
+      "within_ci_high": 0.33840173895408077,
+      "pearson_pooled": 0.2692906773838989,
+      "uncertainty_index": 0.933398419620582
+    }
+  ],
+  "cell_and_clock_hour_adjusted_r": 0.23546274905201697,
+  "gam": {
+    "selected_lambda": 0.1,
+    "selection": [
+      {
+        "lambda_": 0.01,
+        "mean_leave_day_out_log_mse": 1.102282494776989
+      },
+      {
+        "lambda_": 0.1,
+        "mean_leave_day_out_log_mse": 1.0942344852903996
+      },
+      {
+        "lambda_": 1.0,
+        "mean_leave_day_out_log_mse": 1.1266240384013444
+      },
+      {
+        "lambda_": 10.0,
+        "mean_leave_day_out_log_mse": 1.1613182096273509
+      },
+      {
+        "lambda_": 100.0,
+        "mean_leave_day_out_log_mse": 1.2669012835721105
+      }
+    ],
+    "train_days": [
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26"
+    ],
+    "test_days": [
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30"
+    ],
+    "train_hours": 131,
+    "test_hours": 54,
+    "held_out": {
+      "rmse": 15.113210319675837,
+      "mae": 6.178976646491637,
+      "r2": 0.06561351520673098
+    },
+    "no_light_selected_lambda": 0.01,
+    "no_light_held_out": {
+      "rmse": 14.56928987784997,
+      "mae": 5.273312006059373,
+      "r2": 0.13165988564557785
+    },
+    "constant_spatial_held_out": {
+      "rmse": 17.701844757005652,
+      "mae": 8.724245999365271,
+      "r2": -0.2818882041247621
+    },
+    "full_fit_smearing": 1.762352433758862,
+    "coefficient_count": 116,
+    "fit_grid_shape": [
+      7,
+      23
+    ],
+    "cross_fitted": {
+      "rmse": 23.10829914179456,
+      "mae": 7.4966447899432955,
+      "r2": 0.1300485335748618
+    },
+    "bootstrap_days": 160,
+    "family": "Gaussian on log1p(PIR); Duan smearing back-transform; nonnegative clipping",
+    "formula": "log(1+P) = intercept + weekend + s(L) + s(hour) + s(x) + s(y) + ti(x,y) + ti(L,hour)",
+    "spatial_weights": "Each reconstructed hour has total weight 1; no independent-grid sample claim"
+  },
+  "scenarios": [
+    {
+      "period": "06–10",
+      "hours": 48,
+      "baseline_uniformity": 0.9201807624965412,
+      "scenario_uniformity": 0.9462033132530938,
+      "baseline_chair_mean": 1.3117638021530023,
+      "scenario_chair_mean": 1.8757119486065477,
+      "baseline_cv2": 0.0867429974159657,
+      "scenario_cv2": 0.05685531427907442,
+      "light_area_baseline_adc": 9902.27919170573,
+      "light_area_scenario_adc": 6013.000306972436,
+      "mean_uncertainty_sd_chairs": 32.26435125623692,
+      "constraint_min": 0.0,
+      "solver": [
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9462033130906338
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9462033131469829
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9462033132530938
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9462033131554182
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9462033131128589
+        }
+      ],
+      "status": "Optimization terminated successfully"
+    },
+    {
+      "period": "10–14",
+      "hours": 52,
+      "baseline_uniformity": 0.9417149165850287,
+      "scenario_uniformity": 0.9711917547831003,
+      "baseline_chair_mean": 8.034874502214135,
+      "scenario_chair_mean": 8.098942934451241,
+      "baseline_cv2": 0.06189249250328577,
+      "scenario_cv2": 0.029662777793385997,
+      "light_area_baseline_adc": 24183.988901293615,
+      "light_area_scenario_adc": 24183.98890129362,
+      "mean_uncertainty_sd_chairs": 32.38146387095445,
+      "constraint_min": -4.547473508864641e-16,
+      "solver": [
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9711917542978051
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9711917544129585
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9711917547831003
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9711917544391864
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9711917547742169
+        }
+      ],
+      "status": "Optimization terminated successfully"
+    },
+    {
+      "period": "14–18",
+      "hours": 49,
+      "baseline_uniformity": 0.9538418444354209,
+      "scenario_uniformity": 0.9712368063067115,
+      "baseline_chair_mean": 7.9737452018885975,
+      "scenario_chair_mean": 8.158209882083137,
+      "baseline_cv2": 0.04839183333574559,
+      "scenario_cv2": 0.02961501613871631,
+      "light_area_baseline_adc": 20590.218014880564,
+      "light_area_scenario_adc": 20590.218014880564,
+      "mean_uncertainty_sd_chairs": 32.312269227591514,
+      "constraint_min": 0.0,
+      "solver": [
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9712368059933626
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9712368057414088
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9712368062879625
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9712368063067115
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9712368058508726
+        }
+      ],
+      "status": "Optimization terminated successfully"
+    },
+    {
+      "period": "18–21",
+      "hours": 36,
+      "baseline_uniformity": 0.9389547631154849,
+      "scenario_uniformity": 0.9434767365448666,
+      "baseline_chair_mean": 2.150584756942366,
+      "scenario_chair_mean": 2.150584755196445,
+      "baseline_cv2": 0.06501403399026895,
+      "scenario_cv2": 0.05990954653755298,
+      "light_area_baseline_adc": 4246.357168246528,
+      "light_area_scenario_adc": 3900.3704201048804,
+      "mean_uncertainty_sd_chairs": 32.271652554718536,
+      "constraint_min": -8.118353557923761e-10,
+      "solver": [
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9434767364686216
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9434767364786875
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9434767364674765
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9434767365448666
+        },
+        {
+          "success": true,
+          "feasible": true,
+          "message": "Optimization terminated successfully",
+          "objective": -0.9434767364861651
+        }
+      ],
+      "status": "Optimization terminated successfully"
+    }
+  ],
+  "uncertainty_definition": "U=1-r_within^2; Vcorr(x,y)=U*Var_time(PIR(x,y)); V=max(Vcorr,day-crossfit MSE)+day-bootstrap delta-method model variance",
+  "envelope": "Predicted PIR +/- 1 model SD, lower truncated at 0; heuristic envelope, not a calibrated confidence/prediction interval",
+  "optimization": "Maximize Jain index over the ten chair cells, subject to the original light-range and total-activity constraints; no soft penalties",
+  "chair_region": "10 cells: x=4.5,5.5,6.5,7.5,8.5; y=0.5,2.5. Table and doorway excluded from uniformity objective.",
+  "constraints": [
+    "Predicted chair activity total cannot decrease",
+    "Integrated indoor light ADC cannot increase (not an energy metric)",
+    "Each x stays in the observed block-specific range and within +/-750 ADC of baseline",
+    "Doorway light and PIR are fixed; light is constant along y; quadratic changes along x"
+  ],
+  "limitations": [
+    "One functioning PIR; K02 and K04 are reconstructed, so the field is mostly one temporal signal.",
+    "Existing light control responds to activity. Association does not identify the effect of changing light.",
+    "Day holdout tests prediction of the reconstructed field only, not real occupancy or causal response.",
+    "Uniformity is not headcount or utilization; reported gains are constrained model scenarios.",
+    "Total-light ADC targets are not actuator commands; daylight and fixture-response calibration are absent.",
+    "Spline and Gaussian prior uncertainty, imputation uncertainty, and causal uncertainty are not fully quantified.",
+    "SLSQP multi-start returns the best feasible tested solution, not a certified global optimum."
+  ],
+  "door_adjustment": {
+    "overall_factor": 0.6,
+    "peak_clock_factor": 1.0,
+    "other_clock_factor": 0.4,
+    "peak_windows": [
+      [
+        "12:00",
+        "14:00"
+      ],
+      [
+        "17:30",
+        "18:30"
+      ]
+    ],
+    "timezone": "America/New_York",
+    "intervals": "start inclusive, end exclusive",
+    "aggregation": "Multiply each reconstructed minute first, then average within each hour",
+    "combined_peak_factor": 0.6,
+    "combined_other_factor": 0.24
+  },
+  "reproducibility": {
+    "seed": 12778,
+    "source_sha256": "ebaab739879b6765e970951ea63cd295adfe4c37e04dde65155e90d318fb59e2",
+    "model": "v5_door_time_weighted",
+    "raw_files_modified": false
+  },
+  "references": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html",
+    "https://www.stat.math.ethz.ch/R-manual/R-devel/library/mgcv/html/gam.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.BSpline.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html"
+  ]
+}

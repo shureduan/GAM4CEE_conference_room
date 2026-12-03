@@ -1,0 +1,57 @@
+{
+  "source": "Adjusted reconstructed hourly anchors, averaged by local clock hour",
+  "hours": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "amplitude_at_0_2": [
+    0.8511315329476733,
+    0.41540883172606496,
+    0.20262594848573093,
+    0.7009323774241536,
+    2.7947127923196073,
+    7.310228297595871,
+    55.57733464327574,
+    25.084013309130853,
+    8.331576548179772,
+    5.625995674879988,
+    5.684259948401427,
+    10.222153262442196,
+    8.31701959243856,
+    0.5221470936260639,
+    0.4550174742843276
+  ],
+  "adjustment": {
+    "overall_factor": 0.6,
+    "peak_clock_factor": 1.0,
+    "other_clock_factor": 0.4,
+    "peak_windows": [
+      [
+        "12:00",
+        "14:00"
+      ],
+      [
+        "17:30",
+        "18:30"
+      ]
+    ],
+    "timezone": "America/New_York",
+    "intervals": "start inclusive, end exclusive",
+    "aggregation": "Multiply each reconstructed minute first, then average within each hour",
+    "combined_peak_factor": 0.6,
+    "combined_other_factor": 0.24
+  }
+}

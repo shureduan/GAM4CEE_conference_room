@@ -19,14 +19,19 @@ def selected_definitions(path,names,namespace):
     exec(compile(ast.Module(body=nodes,type_ignores=[]),str(path),"exec"),namespace)
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('submission',type=Path);args=parser.parse_args()
-    root=args.submission;source=root/'prediction_section7';dest=REPO/'room_gam/artifacts';dest.mkdir(parents=True,exist_ok=True)
+    parser=argparse.ArgumentParser();parser.add_argument('submission',type=Path)
+    parser.add_argument('--analysis-dir',default='prediction_section7_v2')
+    parser.add_argument('--reconstruction-dir',default='spatial_model_v5')
+    parser.add_argument('--model-version',default='2026-12-03-v5-gam-2')
+    args=parser.parse_args()
+    root=args.submission;source=root/args.analysis_dir;dest=REPO/'room_gam/artifacts';dest.mkdir(parents=True,exist_ok=True)
     result=json.loads((source/'results.json').read_text())
     model=np.load(source/'gam_fit.npz',allow_pickle=False);surfaces=np.load(source/'scenario_fields.npz',allow_pickle=False)
     xx,yy=np.meshgrid(surfaces['x'],surfaces['y'])
     mse=RegularGridInterpolator((model['fit_y'],model['fit_x']),model['crossfit_mse'])(np.column_stack([yy.ravel(),xx.ravel()])).reshape(xx.shape)
     noise=np.maximum(surfaces['06_10_variance_correlation'],mse)
-    rows=list(csv.DictReader((root/'spatial_model_v3/all_hourly_inputs.csv').open()))
+    anchor_file=root/args.reconstruction_dir/'all_hourly_inputs.csv'
+    rows=list(csv.DictReader(anchor_file.open()))
     rows=[r for r in rows if r['quality_ge54'].lower()=='true' and 6<=int(r['local_hour'])<21]
     assert len(rows)==185
     door=np.array([np.mean([float(r['door_motion_amplitude']) for r in rows if int(r['local_hour'])==h]) for h in range(6,21)])
@@ -40,7 +45,8 @@ def main():
     bases={}
     for name,b in [('light',legacy.bl),('hour',legacy.bh),('x',legacy.bx),('y',legacy.by)]:
         bases[name]={'size':b.n,'degree':b.degree,'domain':[b.lo,b.hi],'knots':b.knots.tolist(),'center':b.center.tolist()}
-    meta={'model_version':'2026-12-03-v4-gam-1','weights_sha256':hashlib.sha256(weights.read_bytes()).hexdigest(),
+    light_improved=result['gam']['held_out']['rmse']<result['gam']['no_light_held_out']['rmse']
+    meta={'model_version':args.model_version,'weights_sha256':hashlib.sha256(weights.read_bytes()).hexdigest(),
         'formula':result['gam']['formula'],'coefficient_count':116,'selected_lambda':result['gam']['selected_lambda'],
         'bases':bases,'timezone':'America/New_York','supported_hours':[6,21],
         'hour_semantics':'Input timestamp is assigned to its local one-hour bin; GAM is evaluated at the bin midpoint.',
@@ -53,16 +59,20 @@ def main():
         'uncertainty_formula':'max(U * temporal_PIR_variance, leave_date_out_MSE) + fitted_mean_variance',
         'uncertainty_interpretation':'Heuristic one-model-SD envelope; no guaranteed coverage',
         'doorway_policy':'x<=3 uses historical same-clock-hour reconstructed doorway amplitude; fixed across lighting inputs',
+        'doorway_adjustment':result.get('door_adjustment'),
+        'doorway_adjustment_applied':'Already applied to reconstructed minutes before hourly averaging; do not multiply again at inference',
         'sensor_light_policy':'Original parabolic column interpolation, y-invariant, corridor floor 1500 ADC',
         'grid_light_policy':'Direct measured 3x11 cell-center ADC; no floor; bilinear interpolation for dense output with constant boundary extension',
-        'training':{'hours':185,'dates':14,'date_range':result['dates'],'target':'v4 reconstructed chair-row PIR field',
+        'training':{'hours':len(rows),'dates':len(set(r['local_date'] for r in rows)),'date_range':result['dates'],
+                    'target':result['reproducibility']['model'],
                     'validation':result['gam']['held_out'],'no_light_validation':result['gam']['no_light_held_out']},
         'limitations':['One functioning PIR; other spatial information includes imputation and Gaussian priors.',
-                       'Light did not improve held-out accuracy over the no-light GAM.',
+                       'Light improved held-out RMSE in this split; causal effects remain unvalidated.' if light_improved else 'Light did not improve held-out accuracy over the no-light GAM.',
                        'This predicts model-based activity, not measured human positions or counts.',
                        'Live instantaneous light is an approximation to hourly training inputs.',
                        'Predictions beyond the historical dates are unvalidated temporal generalization.'],
-        'source_sha256':{f:hashlib.sha256((source/f).read_bytes()).hexdigest() for f in ['gam_fit.npz','scenario_fields.npz','results.json']}}
+        'source_sha256':{f:hashlib.sha256((source/f).read_bytes()).hexdigest() for f in ['gam_fit.npz','scenario_fields.npz','results.json']},
+        'reconstructed_hourly_inputs_sha256':hashlib.sha256(anchor_file.read_bytes()).hexdigest()}
     (dest/'metadata.json').write_text(json.dumps(meta,indent=2)+'\n')
     # Deterministic edge/random points checked against the original research implementation.
     rng=np.random.default_rng(12778);n=50
@@ -73,6 +83,10 @@ def main():
     fixture={'inputs':{k:v.tolist() for k,v in inputs.items()},'pir_index':prediction.tolist()}
     (REPO/'tests/fixtures').mkdir(parents=True,exist_ok=True)
     (REPO/'tests/fixtures/legacy_core.json').write_text(json.dumps(fixture,indent=2)+'\n')
+    (REPO/'tests/fixtures/door_reference.json').write_text(json.dumps({
+        'source':'Adjusted reconstructed hourly anchors, averaged by local clock hour',
+        'hours':list(range(6,21)), 'amplitude_at_0_2':door.tolist(),
+        'adjustment':result.get('door_adjustment')},indent=2)+'\n')
     # Light interpolation has a second, independent fixture from the original v2 code.
     light_ns={'np':np,'CONFIG':json.loads((root/'spatial_model_v2/model_config.json').read_text())}
     selected_definitions(root/'spatial_model_v2/build_spatial_fields.py',{'ease_quadratic','light_field'},light_ns)

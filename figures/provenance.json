@@ -1,0 +1,44 @@
+{
+  "example_timestamp": "2026-11-24T09:00:00-05:00",
+  "display_offset": 90.0,
+  "envelope": "Signed P +/- SD, displayed at +90; API bounds remain nonnegative",
+  "objective": "Maximize Jain index over the ten chair cells, subject to the original light-range and total-activity constraints; no soft penalties",
+  "zmax": 200.0,
+  "model_version": "2026-12-03-v5-gam-2",
+  "reconstruction": "v5_door_time_weighted",
+  "correlation": {
+    "period": "06\u201321",
+    "hours": 185,
+    "days": 14,
+    "pearson_hourly_mean": 0.4286323685324639,
+    "hourly_mean_ci_low": 0.31460080570502597,
+    "hourly_mean_ci_high": 0.5237586279055763,
+    "spearman_hourly_mean": 0.5882168577091922,
+    "pearson_within_cell": 0.29748170226416615,
+    "within_ci_low": 0.21299054670869602,
+    "within_ci_high": 0.37019298545184776,
+    "pearson_pooled": 0.30783030642127945,
+    "uncertainty_index": 0.911504636818014
+  },
+  "door_adjustment": {
+    "overall_factor": 0.6,
+    "peak_clock_factor": 1.0,
+    "other_clock_factor": 0.4,
+    "peak_windows": [
+      [
+        "12:00",
+        "14:00"
+      ],
+      [
+        "17:30",
+        "18:30"
+      ]
+    ],
+    "timezone": "America/New_York",
+    "intervals": "start inclusive, end exclusive",
+    "aggregation": "Multiply each reconstructed minute first, then average within each hour",
+    "combined_peak_factor": 0.6,
+    "combined_other_factor": 0.24
+  },
+  "scenario_source_sha256": "03001334f5f4a1933dbf844b292cc595b706435124dd509140792a24701cf149"
+}
